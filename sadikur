@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Commerce Store</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f5f6f9;
+            color: #333;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #1e293b;
+            color: #fff;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .top-links {
+            display: flex;
+            gap: 20px;
+        }
+        .top-links a:hover {
+            color: #e2e8f0;
+            text-decoration: underline;
+        }
+
+        /* Main Header */
+        .main-header {
+            background: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            sticky: top;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        .search-box {
+            display: flex;
+            width: 40%;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #2563eb;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        .search-box button {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .action-item {
+            position: relative;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+        }
+        .action-item i {
+            font-size: 18px;
+            display: block;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            background: #2563eb;
+            padding: 0 5%;
+        }
+        .nav-menu ul {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .nav-menu li {
+            position: relative;
+        }
+        .nav-menu a {
+            color: white;
+            padding: 12px 18px;
+            display: block;
+            font-weight: 500;
+        }
+        .nav-menu a:hover {
+            background: #1d4ed8;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://picsum.photos/1200/400') center/cover;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .hero-banner h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        /* Products Grid */
+        .container {
+            padding: 0 5%;
+            margin-bottom: 50px;
+        }
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1e293b;
+            border-left: 5px solid #2563eb;
+            padding-left: 10px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ef4444;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .price-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .current-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        .old-price {
+            font-size: 14px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        .add-cart-btn {
+            width: 100%;
+            padding: 8px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .add-cart-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Floating WhatsApp & Live Chat */
+        .floating-chat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .chat-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+        .whatsapp-btn { background: #25d366; }
+        .livechat-btn { background: #2563eb; }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px 5% 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        .footer-col p, .footer-col li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        .payment-methods {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .payment-badge {
+            background: #1e293b;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            border: 1px solid #334155;
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Top Bar -->
+    <div class="top-bar">
+        <div>স্বাগতম আমাদের অনলাইন শপে!</div>
+        <div class="top-links">
+            <a href="#"><i class="fa-solid fa-truck-fast"></i> Track Order</a>
+            <a href="#"><i class="fa-solid fa-user"></i> Sign In</a>
+            <a href="#"><i class="fa-solid fa-ellipsis"></i> More</a>
+        </div>
+    </div>
+
+    <!-- 2. Main Header -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="#">MyBrand</a>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="পণ্য খুঁজুন (T-Shirt, Saree, Panjabi...)">
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-actions">
+            <div class="action-item">
+                <i class="fa-regular fa-heart"></i>
+                Wishlist
+            </div>
+            <div class="action-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Cart
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Navigation Categories -->
+    <nav class="nav-menu">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Men's Fashion</a></li>
+            <li><a href="#">T-Shirts</a></li>
+            <li><a href="#">Shirt</a></li>
+            <li><a href="#">Polo Shirts</a></li>
+            <li><a href="#">Panjabi</a></li>
+            <li><a href="#">Jeans & Pants</a></li>
+            <li><a href="#">Hoodies & Jackets</a></li>
+            <li><a href="#">Women's Fashion</a></li>
+            <li><a href="#">Three-Piece</a></li>
+            <li><a href="#">Saree</a></li>
+            <li><a href="#">Kurti</a></li>
+            <li><a href="#">Hijab</a></li>
+        </ul>
+    </nav>
+
+    <!-- 4. Hero Banner -->
+    <section class="hero-banner">
+        <div>
+            <h1>নতুন কালেকশনে ৩০% - ৫০% পর্যন্ত ছাড়!</h1>
+            <p>আপনার পছন্দের ফ্যাশন প্রোডাক্ট অর্ডার করুন এখনই</p>
+        </div>
+    </section>
+
+    <!-- 5. Products Section -->
+    <main class="container">
+        <h2 class="section-title">জনপ্রিয় প্রোডাক্টস (Products)</h2>
+        
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <span class="discount-badge">50% OFF</span>
+                <img src="https://picsum.photos/200/200?random=1" alt="T-Shirt" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Premium Cotton T-Shirt</div>
+                    <div class="price-box">
+                        <span class="current-price">৳৫০০</span>
+                        <span class="old-price">৳১,০০০</span>
+                    </div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <span class="discount-badge">30% OFF</span>
+                <img src="https://picsum.photos/200/200?random=2" alt="Panjabi" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Exclusive Designer Panjabi</div>
+                    <div class="price-box">
+                        <span class="current-price">৳১,৭৫০</span>
+                        <span class="old-price">৳২,৫০২০</span>
+                    </div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <span class="discount-badge">40% OFF</span>
+                <img src="https://picsum.photos/200/200?random=3" alt="Saree" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Traditional Silk Saree</div>
+                    <div class="price-box">
+                        <span class="current-price">৳২,৪০০</span>
+                        <span class="old-price">৳৪,০০০</span>
+                    </div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <span class="discount-badge">30% OFF</span>
+                <img src="https://picsum.photos/200/200?random=4" alt="Jeans" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Slim Fit Denim Jeans</div>
+                    <div class="price-box">
+                        <span class="current-price">৳১,২০০</span>
+                        <span class="old-price">৳১,৭০০</span>
+                    </div>
+                    <button class="add-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 6. Floating Chat Buttons -->
+    <div class="floating-chat">
+        <a href="https://wa.me/8801700000000" target="_blank" class="chat-btn whatsapp-btn" title="WhatsApp Chat">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <div class="chat-btn livechat-btn" title="Live Chat" onclick="alert('Live chat feature coming soon!')">
+            <i class="fa-solid fa-comments"></i>
+        </div>
+    </div>
+
+    <!-- 7. Footer Section -->
+    <footer>
+        <div class="footer-grid">
+            <!-- Col 1: About & Contact -->
+            <div class="footer-col">
+                <h3>যোগাযোগ (Contact Us)</h3>
+                <p><i class="fa-solid fa-location-dot"></i> ঠিকানা: ঢাকা, বাংলাদেশ</p>
+                <p><i class="fa-solid fa-envelope"></i> ইমেইল: info@mybrand.com</p>
+                <p><i class="fa-solid fa-phone"></i> ফোন: +880 1700-000000</p>
+            </div>
+
+            <!-- Col 2: Social Links -->
+            <div class="footer-col">
+                <h3>সোশ্যাল মিডিয়া (Social)</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Col 3: Payment Methods -->
+            <div class="footer-col">
+                <h3>পেমেন্ট মেথড (Payments)</h3>
+                <p>আমরা গ্রহণ করি:</p>
+                <div class="payment-methods">
+                    <span class="payment-badge">bKash</span>
+                    <span class="payment-badge">Nagad</span>
+                    <span class="payment-badge">Rocket</span>
+                    <span class="payment-badge">Bank Account</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MyBrand E-Commerce. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
